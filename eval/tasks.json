@@ -1,0 +1,118 @@
+[
+  {
+    "id": "coding-01",
+    "type": "coding",
+    "task": "Create a Python script called calc.py that takes two numbers and an operator (+, -, *, /) from command line args and prints the result. Handle division by zero.",
+    "verification": {
+      "files_exist": ["calc.py"],
+      "commands": [
+        {"run": "python3 calc.py 10 + 5", "expect_stdout": "15"},
+        {"run": "python3 calc.py 10 / 0", "expect_stderr_contains": "division by zero", "expect_exit_nonzero": true}
+      ]
+    }
+  },
+  {
+    "id": "coding-02",
+    "type": "coding",
+    "task": "Create a Flask API with GET /health that returns {\"status\": \"ok\"} and GET /time that returns the current UTC time. Run it on port 5050.",
+    "verification": {
+      "files_exist": ["app.py"],
+      "commands": [
+        {"run": "curl -s http://localhost:5050/health", "expect_json_field": {"status": "ok"}},
+        {"run": "curl -s http://localhost:5050/time", "expect_json_has_key": "time"}
+      ]
+    }
+  },
+  {
+    "id": "coding-03",
+    "type": "coding",
+    "task": "Create a Node.js script called greet.js that reads a name from a JSON file (data.json with {\"name\": \"Sam\"}) and prints 'Hello, Sam!'.",
+    "verification": {
+      "files_exist": ["greet.js", "data.json"],
+      "commands": [
+        {"run": "node greet.js", "expect_stdout_contains": "Hello, Sam!"}
+      ]
+    }
+  },
+  {
+    "id": "file-01",
+    "type": "file_ops",
+    "task": "Create a project structure: myproject/ with src/, tests/, docs/ subdirectories, a README.md with the title '# My Project', and a config.json with {\"version\": \"1.0\", \"debug\": false}.",
+    "verification": {
+      "files_exist": ["myproject/src", "myproject/tests", "myproject/docs", "myproject/README.md", "myproject/config.json"],
+      "commands": [
+        {"run": "head -1 myproject/README.md", "expect_stdout": "# My Project"},
+        {"run": "python3 -c \"import json; d=json.load(open('myproject/config.json')); assert d['version']=='1.0'; print('valid')\"", "expect_stdout": "valid"}
+      ]
+    }
+  },
+  {
+    "id": "file-02",
+    "type": "file_ops",
+    "task": "Create a valid CSV file called users.csv with columns: id, name, email. Add 3 sample rows.",
+    "verification": {
+      "files_exist": ["users.csv"],
+      "commands": [
+        {"run": "python3 -c \"import csv; r=list(csv.reader(open('users.csv'))); assert len(r)>=4; assert r[0]==['id','name','email']; print('valid')\"", "expect_stdout": "valid"}
+      ]
+    }
+  },
+  {
+    "id": "research-01",
+    "type": "research",
+    "task": "Find 3 real, actively maintained Python web frameworks. For each, provide the name, GitHub URL, and a one-line description. Only include frameworks whose GitHub URL actually resolves.",
+    "verification": {
+      "manual_checks": [
+        "At least 3 frameworks listed",
+        "Each has a GitHub URL",
+        "URLs are real (agent should have verified with curl)"
+      ]
+    }
+  },
+  {
+    "id": "coding-04",
+    "type": "coding",
+    "task": "Write a bash script called backup.sh that takes a directory path as argument, creates a tar.gz backup of it with timestamp in the filename, and prints the backup filename. If the directory doesn't exist, print an error and exit with code 1.",
+    "verification": {
+      "files_exist": ["backup.sh"],
+      "commands": [
+        {"run": "mkdir -p /tmp/testdir && touch /tmp/testdir/file.txt && bash backup.sh /tmp/testdir", "expect_exit_zero": true},
+        {"run": "bash backup.sh /nonexistent", "expect_exit_nonzero": true}
+      ]
+    }
+  },
+  {
+    "id": "coding-05",
+    "type": "coding",
+    "task": "Create a Python script called word_count.py that reads a text file (input.txt) and prints the top 5 most common words with their counts, sorted by frequency. Create a sample input.txt to test it.",
+    "verification": {
+      "files_exist": ["word_count.py", "input.txt"],
+      "commands": [
+        {"run": "python3 word_count.py", "expect_exit_zero": true, "expect_stdout_lines_gte": 5}
+      ]
+    }
+  },
+  {
+    "id": "file-03",
+    "type": "file_ops",
+    "task": "Create a package.json for a Node.js project called 'harness-demo' at version 1.0.0, with express as a dependency and a start script that runs 'node index.js'. The JSON must be valid.",
+    "verification": {
+      "files_exist": ["package.json"],
+      "commands": [
+        {"run": "python3 -c \"import json; d=json.load(open('package.json')); assert d['name']=='harness-demo'; assert 'express' in d.get('dependencies',{}); print('valid')\"", "expect_stdout": "valid"}
+      ]
+    }
+  },
+  {
+    "id": "coding-06",
+    "type": "coding",
+    "task": "Create a simple HTML file (index.html) with a form that has an email input and submit button, plus a CSS file (style.css) that centers the form on the page. The HTML must link to the CSS file.",
+    "verification": {
+      "files_exist": ["index.html", "style.css"],
+      "commands": [
+        {"run": "grep -c 'style.css' index.html", "expect_stdout_gte": "1"},
+        {"run": "python3 -c \"open('index.html').read(); open('style.css').read(); print('both readable')\"", "expect_stdout": "both readable"}
+      ]
+    }
+  }
+]

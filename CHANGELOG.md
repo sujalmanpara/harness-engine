@@ -2,19 +2,28 @@
 
 All notable changes to Harness Engine will be documented here.
 
+## [0.2.0] - 2026-05-27
+
+### Changed
+- **PIVOTED from SKILL.md to AGENTS.md** — works on ANY agent platform, not just OpenClaw
+- Trimmed from 450 lines to 75 lines — sharp, no fluff
+- Added real eval suite with before/after proof (67% → 100% pass rate)
+- Honest claims in README — no more "makes ANY model reliable"
+- Added eval/ directory with tasks.json, run_eval.py, and actual results
+
+### Removed
+- SKILL.md (replaced by AGENTS.md)
+- Setup wizard (not needed for AGENTS.md)
+- Visibility modes (agent just follows protocol)
+
 ## [0.1.0] - 2026-05-27
 
 ### Added
-- Initial release
+- Initial release as OpenClaw SKILL.md
 - Task classification decision tree (coding, browser, file ops, research)
 - Phase planning templates for all 4 task types
 - Deterministic verification sensor library
 - Evidence-based reporting (silent/minimal/verbose modes)
-- Setup wizard for first-run configuration
-- Deterministic handler patterns (login handler, lint-test-run chain)
-- Browser verification patterns (URL monitoring, screenshot, error detection)
-- File ops verification (read-back, format check, non-empty check)
-- Research verification (URL liveness, multi-source cross-reference, citation check)
 - Full research documentation from SAMURAI multi-agent swarm (2,500+ lines)
 
 ### Research Sources

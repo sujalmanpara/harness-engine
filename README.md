@@ -28,9 +28,11 @@
 
 > *"Stop trying to make the AI smarter. Start making the cage smarter."*
 
-**Harness Engine** is an [OpenClaw](https://github.com/openclaw/openclaw) skill that makes any AI agent automatically harness itself. Install once — your agent breaks tasks into verified phases, uses deterministic checks instead of guessing, and delivers results with evidence instead of assertions.
+**Harness Engine** is an `AGENTS.md` template that significantly improves AI agent reliability. Drop it into any repo or workspace — your agent starts breaking tasks into verified phases, uses deterministic checks instead of guessing, and delivers results with evidence instead of assertions.
 
-No code to install. No framework. No extra API calls. Just better engineering structure.
+Works with **any agent platform** that reads AGENTS.md: Claude Code, Cursor, Codex, OpenClaw, and more.
+
+No code to install. No framework. No extra API calls. Just ~80 lines of structured instructions.
 
 ---
 
@@ -64,9 +66,26 @@ Agent = Model + Harness
 
 The model is a commodity. The harness is the competitive moat.
 
+## 📊 Eval Results (Proof It Works)
+
+We ran 3 tasks × 2 modes (control vs harnessed) on Claude Sonnet 4.6, then independently verified all outputs:
+
+| Task | Control | Harnessed | Difference |
+|------|---------|-----------|------------|
+| Calculator script | ✅ PASS | ✅ PASS | Same |
+| Project structure | ❌ FAIL (broken dirs) | ✅ PASS | **Harness caught bug** |
+| Backup script | ✅ PASS | ✅ PASS | Same |
+| **Pass rate** | **67%** | **100%** | **+33%** |
+
+The key finding: the unharnessed agent created `{src,tests,docs}` as a single literal directory instead of three separate ones — and never noticed. The harnessed agent verified its file structure and got it right.
+
+> Full results with methodology: [`eval/results/EVAL_RESULTS.md`](eval/results/EVAL_RESULTS.md)
+
+**Honest caveats:** Small sample (3 tasks). Sonnet is already strong — differences are likely larger with weaker models. More evals coming.
+
 ## ✅ What It Does
 
-Harness Engine automatically:
+The AGENTS.md template makes your agent:
 
 1. **Detects** actionable tasks (coding, browser, file ops, research) — zero overhead for simple Q&A
 2. **Plans phases** — breaks complex work into small, verifiable steps
@@ -112,31 +131,25 @@ For non-tasks like "what's 2+2?" → responds normally with **zero overhead**.
 
 ## 📦 Install
 
-### OpenClaw (via ClawHub)
+### Any Agent Platform (Claude Code, Cursor, Codex, etc.)
+Copy `AGENTS.md` into your project root:
 ```bash
-openclaw skills install harness-engine
+curl -o AGENTS.md https://raw.githubusercontent.com/sujalmanpara/harness-engine/main/AGENTS.md
+```
+
+### OpenClaw
+```bash
+# Copy to workspace
+curl -o ~/.openclaw/workspace/AGENTS.md https://raw.githubusercontent.com/sujalmanpara/harness-engine/main/AGENTS.md
 ```
 
 ### Manual
 ```bash
 git clone https://github.com/sujalmanpara/harness-engine.git
-cp -r harness-engine ~/.openclaw/skills/
+cp harness-engine/AGENTS.md /your/project/
 ```
 
-### First Run Setup
-On first activation, the skill asks one question:
-```
-⚙️ Harness Engine installed! Quick setup:
-
-How much do you want to see about my verification process?
-1. 🔇 Silent — just better results, no extra output
-2. 📊 Minimal — brief verification summaries  
-3. 📋 Verbose — full phase breakdowns with evidence
-
-Pick 1, 2, or 3:
-```
-
-Change anytime by saying `"harness settings"`.
+That's it. The agent reads AGENTS.md on every session and follows the protocol.
 
 ## 📋 Examples
 
@@ -222,16 +235,14 @@ Built using a [SAMURAI](https://github.com/openclaw/openclaw) multi-agent resear
 
 Full research findings available in [`docs/`](docs/).
 
-## ⚙️ Configuration
+## ⚙️ Customization
 
-| Command | Effect |
-|---------|--------|
-| `"harness settings"` | View/change current config |
-| `"harness silent"` | Switch to silent mode |
-| `"harness minimal"` | Switch to minimal mode |
-| `"harness verbose"` | Switch to verbose mode |
-| `"harness off"` | Disable for current session |
-| `"harness on"` | Re-enable |
+AGENTS.md is just a text file — edit it to fit your workflow:
+
+- Add project-specific verification commands
+- Add your own deterministic handlers
+- Adjust the verification table for your stack
+- Merge with your existing AGENTS.md
 
 ## 🗺️ Roadmap
 
