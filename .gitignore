@@ -22,3 +22,4 @@ package-lock.json
 
 # Test artifacts
 harness-engine-test/
+*.tar.gz
